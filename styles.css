@@ -1,0 +1,90 @@
+body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; }
+    .view-section { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
+    .toast-enter { animation: slideInRight 0.22s ease-out forwards; }
+    .sidebar-collapsed .nav-label, .sidebar-collapsed .brand-text, .sidebar-collapsed .sidebar-footer-text { display: none; }
+    .sidebar-collapsed .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
+    @media print {
+      aside, header, .no-print, #toastContainer { display: none !important; }
+      body, main { background: #fff !important; color: #000 !important; overflow: visible !important; height: auto !important; }
+      .print-card { border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    }
+
+
+    /* Mobile and small-screen layout improvements */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { min-width: 320px; }
+    img, canvas, svg { max-width: 100%; }
+    input, select, textarea, button { max-width: 100%; }
+    .overflow-x-auto { -webkit-overflow-scrolling: touch; }
+
+    @media (max-width: 767px) {
+      #appShell { height: 100dvh; min-height: 100dvh; overflow: hidden; }
+      #sidebar { width: min( min(84vw, 19rem), 320px); }
+      #mobileOverlay { touch-action: manipulation; }
+      #appShell > .flex-1,
+      #appShell .flex-1.flex.flex-col.min-w-0 { min-width: 0; width: 100%; }
+      #appShell header { min-height: 3.75rem; height: auto; padding: .55rem .75rem; gap: .5rem; }
+      #appShell header h1,
+      #appShell header .text-lg,
+      #appShell header .text-xl { font-size: .95rem; line-height: 1.25rem; }
+      #appShell main { padding: .75rem; gap: 1rem; min-width: 0; }
+      #authScreen { padding: .75rem; align-items: flex-start; }
+      #authScreen > div { margin: auto 0; border-radius: 1.25rem; }
+      #authScreen > div > div { padding: 1.25rem; }
+      #authScreen h2 { font-size: 1.45rem; line-height: 1.9rem; }
+
+      /* Keep dense data readable without forcing the whole page wide. */
+      #empTableWrap, #attContentWrap, #leavesTableWrap,
+      #appShell main .overflow-hidden { min-width: 0; }
+      #empTableWrap .overflow-x-auto,
+      #attTableContainer, #leavesContainer,
+      #appShell main .overflow-x-auto { max-width: 100%; overflow-x: auto; }
+      table { min-width: 640px; }
+
+      /* Stack toolbars and filters instead of squeezing controls. */
+      #appShell main .flex.flex-wrap.items-center,
+      #appShell main .flex.flex-col.lg\:flex-row { min-width: 0; }
+      #appShell main input,
+      #appShell main select,
+      #appShell main textarea { min-width: 0; }
+      #appShell main button { min-height: 2.5rem; }
+      #appShell main .grid { min-width: 0; }
+
+      /* Modals/dialog panels should fit the visible phone screen. */
+      [id$="Modal"], [id*="modal"], .modal { max-width: 100vw; }
+      [id$="Modal"] > div, [id*="modal"] > div, .modal > div {
+        max-height: calc(100dvh - 1.5rem);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      #toastContainer { left: .75rem !important; right: .75rem !important; width: auto !important; }
+      #toastContainer > * { max-width: 100%; }
+      canvas { max-height: 260px; }
+    }
+
+    @media (max-width: 420px) {
+      #appShell main { padding: .625rem; }
+      #appShell header { padding-inline: .625rem; }
+      #appShell header .gap-2, #appShell header .gap-3 { gap: .35rem; }
+      #appShell main .rounded-2xl { border-radius: .9rem; }
+      #appShell main .p-5 { padding: .85rem; }
+      #appShell main .p-4 { padding: .75rem; }
+      #appShell main .grid.grid-cols-2 { gap: .5rem; }
+      #authScreen > div > div { padding: 1rem; }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      button, a, select, input[type="checkbox"], input[type="radio"] { touch-action: manipulation; }
+      button, select { min-height: 2.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
