@@ -1,0 +1,23 @@
+{
+  "name": "smart-attendance-secure",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Separated Smart Attendance frontend with a secure Express authentication/API foundation",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "bcrypt": "^5.1.1",
+    "connect-sqlite3": "^0.9.15",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "zod": "^3.24.2"
+  }
+}
